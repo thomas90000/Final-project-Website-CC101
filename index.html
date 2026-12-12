@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CubeHub – Rubik's Cube Community</title>
+  <meta name="description" content="Learn to solve the Rubik's Cube: beginner method, CFOP (Cross, F2L, OLL, PLL), Roux, T-perm memorization, timer and scrambles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="logo" href="#top" aria-label="CubeHub home"><span class="logo-mark" aria-hidden="true"></span>CubeHub</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <nav id="nav" class="nav">
+      <a href="#about">Community</a>
+      <a href="#learn">Learn</a>
+      <a href="#cfop">CFOP</a>
+      <a href="#roux">Roux</a>
+      <a href="#algs">Algorithms</a>
+      <a href="#tperm">Memorize</a>
+      <a href="#tools">Timer</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Solve it. Time it. Share it.</h1>
+        <p>CubeHub is a friendly community for people who love the Rubik's Cube. Start with the beginner method, move up to CFOP or Roux, and memorize algorithms like the T-perm.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#learn">Start learning</a>
+          <a class="btn btn-ghost" href="#tools">Open the timer</a>
+        </div>
+        <p class="hint">Drag the cube to spin it.</p>
+      </div>
+      <div class="scene" id="scene" aria-label="Interactive 3D Rubik's Cube" role="img">
+        <div class="cube" id="cube"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About the community</h2>
+      <div class="grid three">
+        <article class="card"><h3>Beginners welcome</h3><p>Weekly meetups for first-time solvers. Bring a cube, or borrow one of ours.</p></article>
+        <article class="card"><h3>Speedcubing practice</h3><p>Timed rounds in WCA style: five solves, best and worst removed, average of 5 counted.</p></article>
+        <article class="card"><h3>Learn together</h3><p>Members share algorithms, finger tricks and lookahead tips in small study groups.</p></article>
+      </div>
+      <ul class="stats" aria-label="Fun facts">
+        <li><strong>43 quintillion</strong> possible positions</li>
+        <li><strong>20 moves</strong> solve any scramble at most (God's number)</li>
+        <li><strong>1974</strong> invented by Ernő Rubik</li>
+      </ul>
+    </section>
+
+    <section id="learn" class="section alt">
+      <h2>Choose your method</h2>
+      <div class="tabs" role="tablist" aria-label="Solving methods">
+        <button role="tab" aria-selected="true" aria-controls="p-beg" id="t-beg">Beginner</button>
+        <button role="tab" aria-selected="false" aria-controls="p-notation" id="t-notation">Notation</button>
+      </div>
+      <div class="tabpanel" id="p-beg" role="tabpanel" aria-labelledby="t-beg">
+        <p class="lead">Layer by layer. Hold the cube with <b>white on top</b> for the first steps, then flip it so <b>yellow is on top</b> from step 4.</p>
+        <ol class="steps">
+          <li><h3>White cross</h3><p>Make a plus on the white face. Each edge's side color must match its center.</p></li>
+          <li><h3>White corners</h3><p>Place a white corner above its slot (white on the bottom after flipping). Repeat <code>R' D' R D</code> until the corner is solved.</p></li>
+          <li><h3>Middle layer</h3><p>Edge goes right: <code>U R U' R' U' F' U F</code>. Edge goes left: <code>U' L' U L U F U' F'</code>.</p></li>
+          <li><h3>Yellow cross</h3><p>Repeat <code>F R U R' U' F'</code> until the yellow cross forms (dot → L shape → line → cross).</p></li>
+          <li><h3>Position yellow edges</h3><p>Match edges to centers with <code>R U R' U R U2 R' U</code>.</p></li>
+          <li><h3>Position yellow corners</h3><p>Put each corner in the right spot (colors may be twisted): <code>U R U' L' U R' U' L</code>.</p></li>
+          <li><h3>Orient yellow corners</h3><p>Repeat <code>R' D' R D</code> on each corner (2 or 4 times) until it is yellow. Twist only the U layer between corners.</p></li>
+        </ol>
+      </div>
+      <div class="tabpanel" id="p-notation" role="tabpanel" aria-labelledby="t-notation" hidden>
+        <p class="lead">Each letter is a face turned 90° clockwise as you look at that face.</p>
+        <dl class="notation">
+          <div><dt>U D</dt><dd>Up and Down faces</dd></div>
+          <div><dt>R L</dt><dd>Right and Left faces</dd></div>
+          <div><dt>F B</dt><dd>Front and Back faces</dd></div>
+          <div><dt>'</dt><dd>Prime: counter-clockwise (R')</dd></div>
+          <div><dt>2</dt><dd>Half turn (R2)</dd></div>
+          <div><dt>M</dt><dd>Middle slice, turns like L</dd></div>
+          <div><dt>r f</dt><dd>Wide moves: face plus its middle slice</dd></div>
+          <div><dt>x y z</dt><dd>Rotate the whole cube along R, U or F</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="cfop" class="section">
+      <h2>CFOP: Cross, F2L, OLL, PLL</h2>
+      <p class="lead">The most popular speedcubing method (also called Fridrich). Four stages, about 78 algorithms for the full version.</p>
+      <div class="accordion">
+        <details open>
+          <summary>1. Cross</summary>
+          <p>Solve the four white edges around the white center, matching side colors to their centers. Plan the whole cross during the 15-second inspection and aim for 8 moves or fewer. Solve it on the <b>bottom</b> so you can see the next steps.</p>
+        </details>
+        <details>
+          <summary>2. F2L (First Two Layers)</summary>
+          <p>Pair each corner with its edge, then insert them together into the slot. Repeat four times. Starter inserts when the pair is already joined above its slot:</p>
+          <p class="algline"><span>Right slot</span><code>U R U' R'</code></p>
+          <p class="algline"><span>Left slot</span><code>U' F' U F</code></p>
+          <p>Practice: look for the corner first, find its edge, and avoid breaking solved pairs.</p>
+        </details>
+        <details>
+          <summary>3. OLL (Orient Last Layer)</summary>
+          <p>Make the whole top face yellow. Beginners use <b>2-look OLL</b>: first edges, then corners.</p>
+          <div class="algs" id="oll-list"></div>
+        </details>
+        <details>
+          <summary>4. PLL (Permute Last Layer)</summary>
+          <p>Move the last-layer pieces into place. <b>2-look PLL</b> needs only a corner step (A-perm or Y-perm) and an edge step (U-perm, H-perm or Z-perm). Full PLL has 21 cases, shown in the library below.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="roux" class="section alt">
+      <h2>Roux Method</h2>
+      <p class="lead">Created by Gilles Roux. It uses few moves and relies on the M slice, so it suits solvers who like intuitive, block-building solves.</p>
+      <div class="accordion">
+        <details open>
+          <summary>1. First Block (FB)</summary>
+          <p>Build a 1×2×3 block on the left side (down-left edge, two corners, and edges). It is solved intuitively, without algorithms.</p>
+        </details>
+        <details>
+          <summary>2. Second Block (SB)</summary>
+          <p>Build the same 1×2×3 block on the right, using only <code>R</code>, <code>U</code>, <code>r</code> and <code>M</code> moves so the first block stays intact.</p>
+        </details>
+        <details>
+          <summary>3. CMLL (Corners of the Last Layer)</summary>
+          <p>Solve the four top corners relative to the blocks, ignoring the edges. Beginners can start with the Sune and Anti-Sune, and use the A-perm and Y-perm to fix position. Full CMLL has 42 cases.</p>
+          <p class="algline"><span>Sune</span><code>R U R' U R U2 R'</code></p>
+          <p class="algline"><span>Anti-Sune</span><code>R U2 R' U' R U' R'</code></p>
+        </details>
+        <details>
+          <summary>4. LSE (Last Six Edges)</summary>
+          <p>Only <code>M</code> and <code>U</code> moves are used. Three sub-steps:</p>
+          <ul>
+            <li><b>4a:</b> Orient all edges (make them "good") and place the DF and DB edges.</li>
+            <li><b>4b:</b> Solve the UL and UR edges with U and M turns.</li>
+            <li><b>4c:</b> Solve the last four edges with <code>M2</code> and <code>U</code> turns until the cube is solved.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="algs" class="section">
+      <h2>PLL algorithm library</h2>
+      <p class="lead">Search by name, filter by type, and copy an algorithm in one tap.</p>
+      <div class="controls">
+        <label class="visually-hidden" for="search">Search PLL</label>
+        <input id="search" type="search" placeholder="Search e.g. T, Ua, Y">
+        <div class="chips" id="chips" role="group" aria-label="Filter PLL by type">
+          <button class="chip active" data-f="all">All</button>
+          <button class="chip" data-f="Corners">Corners</button>
+          <button class="chip" data-f="Edges">Edges</button>
+          <button class="chip" data-f="Swaps">Swaps</button>
+        </div>
+      </div>
+      <div class="algs grid" id="pll-list" aria-live="polite"></div>
+      <p class="empty" id="pll-empty" hidden>No match. Try another name.</p>
+    </section>
+
+    <section id="tperm" class="section alt">
+      <h2>Memorize the T-perm</h2>
+      <p class="lead">The T-perm swaps two corners and two edges. Learn it in four chunks instead of fourteen separate moves.</p>
+      <div class="tperm-box">
+        <p class="algline big"><span>Full algorithm</span><code>R U R' U' R' F R2 U' R' U' R U R' F'</code></p>
+        <div class="chunks" id="chunks"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="chunk-hide">Hide the chunks and test me</button>
+          <button class="btn btn-ghost" id="chunk-show">Show all</button>
+        </div>
+        <p class="hint" id="chunk-msg">Tap a chunk to read its tip.</p>
+      </div>
+      <h3 class="drill-title">Flashcard drill</h3>
+      <div class="drill" id="drill">
+        <p class="drill-q" id="drill-q">Click Next to start.</p>
+        <p class="drill-a" id="drill-a" hidden></p>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="drill-reveal">Reveal</button>
+          <button class="btn btn-primary" id="drill-next">Next card</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <h2>Timer and scramble</h2>
+      <div class="tools">
+        <div class="timer-card">
+          <p class="scramble" id="scramble" aria-live="polite"></p>
+          <button class="btn btn-ghost" id="new-scramble">New scramble</button>
+          <button class="timer" id="timer" aria-label="Timer. Press space or tap to start and stop.">0.00</button>
+          <p class="hint" id="timer-hint">Press <kbd>Space</kbd> or tap the timer to start and stop.</p>
+          <ul class="times" id="times"></ul>
+          <p id="stats">Best: – · Average of 5: –</p>
+          <button class="btn btn-ghost" id="reset-times">Clear times</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources" class="section alt">
+      <h2>Tutorials and resources</h2>
+      <div class="grid three">
+        <a class="card link" href="https://jperm.net/3x3/cfop" target="_blank" rel="noopener"><h3>CFOP tutorial</h3><p>Full CFOP lessons from J Perm with algorithm lists.</p></a>
+        <a class="card link" href="https://www.speedsolving.com/wiki/index.php/Roux_method" target="_blank" rel="noopener"><h3>Roux tutorial</h3><p>SpeedSolving wiki guide to blocks, CMLL and LSE.</p></a>
+        <a class="card link" href="https://ruwix.com/the-rubiks-cube/how-to-solve-the-rubiks-cube-beginners-method/" target="_blank" rel="noopener"><h3>Beginner guide</h3><p>Illustrated layer-by-layer walkthrough on Ruwix.</p></a>
+        <a class="card link" href="https://www.cubeskills.com" target="_blank" rel="noopener"><h3>CubeSkills</h3><p>Lessons on F2L, lookahead and efficiency.</p></a>
+        <a class="card link" href="https://www.speedsolving.com/wiki/index.php/CFOP_method" target="_blank" rel="noopener"><h3>CFOP wiki</h3><p>Deep reference for every CFOP step.</p></a>
+        <a class="card link" href="https://www.worldcubeassociation.org" target="_blank" rel="noopener"><h3>WCA</h3><p>Find official competitions and world records.</p></a>
+      </div>
+      <form class="join" id="join" novalidate>
+        <h3>Join the community</h3>
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <button class="btn btn-primary" type="submit">Join CubeHub</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>CubeHub is a fan community, not affiliated with Rubik's Brand Ltd. © <span id="year"></span></p>
+    <a href="#top" class="btn btn-ghost small">Back to top</a>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
